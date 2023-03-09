@@ -83,11 +83,29 @@ A modern, cloud-native Nail Salon Management System built with **.NET Aspire**, 
   - E-commerce shop
   - Real-time updates (SignalR)
 
-### Phase 6: Cloud Integration (Week 4)
+### Phase 6: Event-Driven Architecture (Week 3-4)
+- [ ] **Domain Events Implementation**
+  - Define domain event base class
+  - Implement event dispatcher
+  - Create domain event handlers
+  
+- [ ] **Integration Events with MassTransit**
+  - Setup RabbitMQ/Azure Service Bus
+  - Configure MassTransit
+  - Implement event publishers
+  - Create event consumers
+  
+- [ ] **Outbox Pattern**
+  - Create OutboxMessage table
+  - Implement outbox writer
+  - Background job for publishing
+
+### Phase 7: Cloud Integration (Week 4)
 - [ ] Azure Service Bus integration
 - [ ] Azure Key Vault for secrets
 - [ ] Application Insights for monitoring
 - [ ] Container deployment preparation
+- [ ] Distributed tracing with OpenTelemetry
 
 ## 🎨 UI/UX Design Principles
 - **Modern & Clean**: Minimalist design with vibrant accent colors
@@ -115,13 +133,65 @@ If any step fails → Compensation:
 - Refund payment
 ```
 
+### Event-Driven Architecture
+
+The system uses **Domain Events** and **Integration Events** for loose coupling and scalability.
+
+#### Domain Events (Internal)
+- `AppointmentCreatedEvent`
+- `AppointmentConfirmedEvent`
+- `AppointmentCancelledEvent`
+- `CustomerRegisteredEvent`
+- `OrderPlacedEvent`
+- `PaymentProcessedEvent`
+
+#### Integration Events (Cross-Service)
+- Published via **RabbitMQ** or **Azure Service Bus**
+- Consumed by multiple microservices
+- Enable asynchronous communication
+
+#### Event Flow Example
+```
+Booking API
+    │
+    │ 1. Create Appointment
+    ▼
+[AppointmentCreatedEvent]
+    │
+    ├──────────────┬──────────────┬──────────────┐
+    │              │              │              │
+    ▼              ▼              ▼              ▼
+Notification   Analytics    Audit Log    Loyalty
+  Service       Service       Service     Service
+    │              │              │              │
+    ├─ Email       ├─ Update      ├─ Record      ├─ Award
+    ├─ SMS         │  Dashboard   │  Action      │  Points
+    └─ Push        └─ Metrics     └─ Timestamp   └─ Update
+```
+
+#### Event Handlers
+- **MassTransit** for message routing
+- **Retry policies** for fault tolerance
+- **Dead letter queues** for failed messages
+- **Idempotency** to prevent duplicate processing
+
+#### Benefits
+- **Decoupling**: Services don't need direct dependencies
+- **Scalability**: Independent service scaling
+- **Resilience**: Async processing with retry logic
+- **Audit Trail**: Complete event history
+
 ### CQRS Pattern
 - Separate read/write models for high-performance queries
 - Optimized read models for dashboard analytics
+- Event sourcing for write model
+- Materialized views for read model
 
 ### Outbox Pattern
 - Reliable event publishing
 - Transactional consistency
+- Ensures events are published atomically with database changes
+- Background worker polls outbox table and publishes events
 
 ## 📊 Database Schema (High-Level)
 
