@@ -13,6 +13,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NailSalonManager.Web", "Nai
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NailSalonManager.Domain", "NailSalonManager.Domain\NailSalonManager.Domain.csproj", "{37507794-8F22-4C55-A54E-18A588A30E0C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NailSalonManager.Application", "NailSalonManager.Application\NailSalonManager.Application.csproj", "{EDA9C735-E7F7-4B35-9243-9C4F2944832F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -83,6 +85,18 @@ Global
 		{37507794-8F22-4C55-A54E-18A588A30E0C}.Release|x64.Build.0 = Release|Any CPU
 		{37507794-8F22-4C55-A54E-18A588A30E0C}.Release|x86.ActiveCfg = Release|Any CPU
 		{37507794-8F22-4C55-A54E-18A588A30E0C}.Release|x86.Build.0 = Release|Any CPU
+		{EDA9C735-E7F7-4B35-9243-9C4F2944832F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EDA9C735-E7F7-4B35-9243-9C4F2944832F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EDA9C735-E7F7-4B35-9243-9C4F2944832F}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{EDA9C735-E7F7-4B35-9243-9C4F2944832F}.Debug|x64.Build.0 = Debug|Any CPU
+		{EDA9C735-E7F7-4B35-9243-9C4F2944832F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{EDA9C735-E7F7-4B35-9243-9C4F2944832F}.Debug|x86.Build.0 = Debug|Any CPU
+		{EDA9C735-E7F7-4B35-9243-9C4F2944832F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EDA9C735-E7F7-4B35-9243-9C4F2944832F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EDA9C735-E7F7-4B35-9243-9C4F2944832F}.Release|x64.ActiveCfg = Release|Any CPU
+		{EDA9C735-E7F7-4B35-9243-9C4F2944832F}.Release|x64.Build.0 = Release|Any CPU
+		{EDA9C735-E7F7-4B35-9243-9C4F2944832F}.Release|x86.ActiveCfg = Release|Any CPU
+		{EDA9C735-E7F7-4B35-9243-9C4F2944832F}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
