@@ -9,6 +9,7 @@
   <ItemGroup>
     <ProjectReference Include="..\NailSalonManager.ServiceDefaults\NailSalonManager.ServiceDefaults.csproj" />
     <ProjectReference Include="..\NailSalonManager.Application\NailSalonManager.Application.csproj" />
+    <ProjectReference Include="..\NailSalonManager.Infrastructure\NailSalonManager.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>
