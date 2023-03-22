@@ -1,0 +1,282 @@
+@page "/services"
+@using NailSalonManager.Web.Components.Layout
+
+<PageTitle>Services - Nail Salon Manager</PageTitle>
+
+<div class="services-page">
+    <div class="page-header">
+        <h1>Services</h1>
+        <a href="/services/new" class="btn-primary">
+            <span class="icon">➕</span>
+            Add Service
+        </a>
+    </div>
+
+    <div class="services-categories">
+        <div class="category-section">
+            <h2>💅 Manicure</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-header">
+                        <h3>Classic Manicure</h3>
+                        <span class="price">$25.00</span>
+                    </div>
+                    <p class="description">Traditional manicure with polish</p>
+                    <div class="service-meta">
+                        <span class="duration">⏱️ 30 min</span>
+                        <span class="status active">Active</span>
+                    </div>
+                    <div class="service-actions">
+                        <button class="btn-edit">Edit</button>
+                        <button class="btn-delete">Delete</button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <h3>Spa Manicure</h3>
+                        <span class="price">$35.00</span>
+                    </div>
+                    <p class="description">Luxury manicure with massage</p>
+                    <div class="service-meta">
+                        <span class="duration">⏱️ 45 min</span>
+                        <span class="status active">Active</span>
+                    </div>
+                    <div class="service-actions">
+                        <button class="btn-edit">Edit</button>
+                        <button class="btn-delete">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <h2>🦶 Pedicure</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-header">
+                        <h3>Classic Pedicure</h3>
+                        <span class="price">$35.00</span>
+                    </div>
+                    <p class="description">Traditional pedicure with polish</p>
+                    <div class="service-meta">
+                        <span class="duration">⏱️ 45 min</span>
+                        <span class="status active">Active</span>
+                    </div>
+                    <div class="service-actions">
+                        <button class="btn-edit">Edit</button>
+                        <button class="btn-delete">Delete</button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <h3>Spa Pedicure</h3>
+                        <span class="price">$50.00</span>
+                    </div>
+                    <p class="description">Luxury pedicure with massage</p>
+                    <div class="service-meta">
+                        <span class="duration">⏱️ 60 min</span>
+                        <span class="status active">Active</span>
+                    </div>
+                    <div class="service-actions">
+                        <button class="btn-edit">Edit</button>
+                        <button class="btn-delete">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <h2>✨ Gel & Acrylic</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-header">
+                        <h3>Gel Manicure</h3>
+                        <span class="price">$40.00</span>
+                    </div>
+                    <p class="description">Long-lasting gel polish</p>
+                    <div class="service-meta">
+                        <span class="duration">⏱️ 45 min</span>
+                        <span class="status active">Active</span>
+                    </div>
+                    <div class="service-actions">
+                        <button class="btn-edit">Edit</button>
+                        <button class="btn-delete">Delete</button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <h3>Acrylic Full Set</h3>
+                        <span class="price">$65.00</span>
+                    </div>
+                    <p class="description">Full set of acrylic nails</p>
+                    <div class="service-meta">
+                        <span class="duration">⏱️ 90 min</span>
+                        <span class="status active">Active</span>
+                    </div>
+                    <div class="service-actions">
+                        <button class="btn-edit">Edit</button>
+                        <button class="btn-delete">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .services-page {
+        padding: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .page-header h1 {
+        font-size: 2rem;
+        color: #2d3748;
+    }
+
+    .btn-primary {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #4f46e5;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.2s;
+    }
+
+    .btn-primary:hover {
+        background: #4338ca;
+        transform: translateY(-2px);
+    }
+
+    .services-categories {
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+    }
+
+    .category-section h2 {
+        font-size: 1.5rem;
+        color: #2d3748;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid #e5e7eb;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .service-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        transition: all 0.2s;
+    }
+
+    .service-card:hover {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .service-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 0.75rem;
+    }
+
+    .service-header h3 {
+        font-size: 1.125rem;
+        color: #2d3748;
+    }
+
+    .price {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: #4f46e5;
+    }
+
+    .description {
+        color: #6b7280;
+        font-size: 0.875rem;
+        margin-bottom: 1rem;
+    }
+
+    .service-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .duration {
+        font-size: 0.875rem;
+        color: #6b7280;
+    }
+
+    .status {
+        padding: 0.25rem 0.75rem;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .status.active {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .service-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .btn-edit, .btn-delete {
+        flex: 1;
+        padding: 0.5rem;
+        border: 1px solid #d1d5db;
+        background: white;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .btn-edit:hover {
+        background: #f3f4f6;
+    }
+
+    .btn-delete {
+        color: #dc2626;
+        border-color: #fecaca;
+    }
+
+    .btn-delete:hover {
+        background: #fee2e2;
+    }
+</style>
+
+@code {
+    
+}
