@@ -1,0 +1,323 @@
+@page "/products"
+@using NailSalonManager.Web.Components.Layout
+
+<PageTitle>Products - Nail Salon Manager</PageTitle>
+
+<div class="products-page">
+    <div class="page-header">
+        <h1>Product Shop</h1>
+        <div class="cart-icon">
+            <span class="icon">🛒</span>
+            <span class="cart-count">3</span>
+        </div>
+    </div>
+
+    <div class="filters-bar">
+        <div class="search-box">
+            <input type="text" placeholder="Search products..." class="search-input" />
+        </div>
+        <div class="category-filters">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">Nail Polish</button>
+            <button class="filter-btn">Nail Care</button>
+            <button class="filter-btn">Hand Care</button>
+        </div>
+    </div>
+
+    <div class="products-grid">
+        <div class="product-card">
+            <div class="product-image">
+                <div class="image-placeholder">🎨</div>
+                <span class="stock-badge">In Stock</span>
+            </div>
+            <div class="product-info">
+                <h3>OPI Red Nail Polish</h3>
+                <p class="brand">OPI</p>
+                <p class="description">Classic red polish</p>
+                <div class="product-footer">
+                    <span class="price">$12.99</span>
+                    <button class="btn-add-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <div class="image-placeholder">💅</div>
+                <span class="stock-badge">In Stock</span>
+            </div>
+            <div class="product-info">
+                <h3>Essie Ballet Slippers</h3>
+                <p class="brand">Essie</p>
+                <p class="description">Soft pink polish</p>
+                <div class="product-footer">
+                    <span class="price">$9.99</span>
+                    <button class="btn-add-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <div class="image-placeholder">✨</div>
+                <span class="stock-badge low">Low Stock</span>
+            </div>
+            <div class="product-info">
+                <h3>Gel Polish Starter Kit</h3>
+                <p class="brand">Gelish</p>
+                <p class="description">Complete gel polish kit</p>
+                <div class="product-footer">
+                    <span class="price">$89.99</span>
+                    <button class="btn-add-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <div class="image-placeholder">📁</div>
+                <span class="stock-badge">In Stock</span>
+            </div>
+            <div class="product-info">
+                <h3>Nail File Set</h3>
+                <p class="brand">Sally Hansen</p>
+                <p class="description">Professional nail file set</p>
+                <div class="product-footer">
+                    <span class="price">$7.99</span>
+                    <button class="btn-add-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <div class="image-placeholder">💧</div>
+                <span class="stock-badge">In Stock</span>
+            </div>
+            <div class="product-info">
+                <h3>Cuticle Oil</h3>
+                <p class="brand">CND</p>
+                <p class="description">Nourishing cuticle oil</p>
+                <div class="product-footer">
+                    <span class="price">$14.99</span>
+                    <button class="btn-add-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <div class="image-placeholder">🧴</div>
+                <span class="stock-badge">In Stock</span>
+            </div>
+            <div class="product-info">
+                <h3>Hand Cream Luxury</h3>
+                <p class="brand">L'Occitane</p>
+                <p class="description">Moisturizing hand cream</p>
+                <div class="product-footer">
+                    <span class="price">$24.99</span>
+                    <button class="btn-add-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .products-page {
+        padding: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .page-header h1 {
+        font-size: 2rem;
+        color: #2d3748;
+    }
+
+    .cart-icon {
+        position: relative;
+        font-size: 2rem;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    .cart-icon:hover {
+        transform: scale(1.1);
+    }
+
+    .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #ef4444;
+        color: white;
+        font-size: 0.75rem;
+        font-weight: bold;
+        padding: 0.25rem 0.5rem;
+        border-radius: 50%;
+        min-width: 20px;
+        text-align: center;
+    }
+
+    .filters-bar {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .search-box {
+        flex: 1;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 0.875rem;
+    }
+
+    .category-filters {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .filter-btn {
+        padding: 0.5rem 1rem;
+        border: 1px solid #d1d5db;
+        background: white;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+        background: #f3f4f6;
+    }
+
+    .filter-btn.active {
+        background: #4f46e5;
+        color: white;
+        border-color: #4f46e5;
+    }
+
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .product-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        transition: all 0.2s;
+    }
+
+    .product-card:hover {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transform: translateY(-4px);
+    }
+
+    .product-image {
+        position: relative;
+        height: 200px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .image-placeholder {
+        font-size: 4rem;
+    }
+
+    .stock-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: #10b981;
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .stock-badge.low {
+        background: #f59e0b;
+    }
+
+    .product-info {
+        padding: 1.5rem;
+    }
+
+    .product-info h3 {
+        font-size: 1.125rem;
+        color: #2d3748;
+        margin-bottom: 0.25rem;
+    }
+
+    .brand {
+        font-size: 0.875rem;
+        color: #6b7280;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .description {
+        font-size: 0.875rem;
+        color: #9ca3af;
+        margin-bottom: 1rem;
+    }
+
+    .product-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1rem;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .price {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #4f46e5;
+    }
+
+    .btn-add-cart {
+        padding: 0.5rem 1rem;
+        background: #4f46e5;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .btn-add-cart:hover {
+        background: #4338ca;
+        transform: scale(1.05);
+    }
+</style>
+
+@code {
+    
+}
