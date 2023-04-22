@@ -1,0 +1,379 @@
+@page "/reports"
+@using NailSalonManager.Web.Components.Layout
+
+<PageTitle>Reports - Nail Salon Manager</PageTitle>
+
+<div class="reports-page">
+    <div class="page-header">
+        <h1>Reports & Analytics</h1>
+        <div class="date-range">
+            <input type="date" class="date-input" />
+            <span>to</span>
+            <input type="date" class="date-input" />
+        </div>
+    </div>
+
+    <div class="stats-overview">
+        <div class="stat-card revenue">
+            <div class="stat-icon">💰</div>
+            <div class="stat-content">
+                <h3>Total Revenue</h3>
+                <p class="stat-value">$45,280</p>
+                <span class="stat-change positive">+12.5% from last month</span>
+            </div>
+        </div>
+
+        <div class="stat-card appointments">
+            <div class="stat-icon">📅</div>
+            <div class="stat-content">
+                <h3>Appointments</h3>
+                <p class="stat-value">342</p>
+                <span class="stat-change positive">+8.3% from last month</span>
+            </div>
+        </div>
+
+        <div class="stat-card customers">
+            <div class="stat-icon">👥</div>
+            <div class="stat-content">
+                <h3>New Customers</h3>
+                <p class="stat-value">48</p>
+                <span class="stat-change positive">+15.2% from last month</span>
+            </div>
+        </div>
+
+        <div class="stat-card products">
+            <div class="stat-icon">🛍️</div>
+            <div class="stat-content">
+                <h3>Product Sales</h3>
+                <p class="stat-value">$8,450</p>
+                <span class="stat-change negative">-3.1% from last month</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="charts-section">
+        <div class="chart-card">
+            <h3>Revenue Trend</h3>
+            <div class="chart-placeholder">
+                <div class="bar-chart">
+                    <div class="bar" style="height: 60%"><span>Jan</span></div>
+                    <div class="bar" style="height: 75%"><span>Feb</span></div>
+                    <div class="bar" style="height: 85%"><span>Mar</span></div>
+                    <div class="bar" style="height: 70%"><span>Apr</span></div>
+                    <div class="bar" style="height: 90%"><span>May</span></div>
+                    <div class="bar" style="height: 95%"><span>Jun</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Popular Services</h3>
+            <div class="services-list">
+                <div class="service-item">
+                    <span class="service-name">Gel Manicure</span>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 85%"></div>
+                    </div>
+                    <span class="service-count">127</span>
+                </div>
+                <div class="service-item">
+                    <span class="service-name">Spa Pedicure</span>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 72%"></div>
+                    </div>
+                    <span class="service-count">98</span>
+                </div>
+                <div class="service-item">
+                    <span class="service-name">Acrylic Full Set</span>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 65%"></div>
+                    </div>
+                    <span class="service-count">82</span>
+                </div>
+                <div class="service-item">
+                    <span class="service-name">Classic Manicure</span>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 45%"></div>
+                    </div>
+                    <span class="service-count">56</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tables-section">
+        <div class="table-card">
+            <h3>Top Customers</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Visits</th>
+                        <th>Total Spent</th>
+                        <th>Loyalty Points</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Jessica Brown</td>
+                        <td>12</td>
+                        <td>$1,240</td>
+                        <td>200</td>
+                    </tr>
+                    <tr>
+                        <td>Emily Smith</td>
+                        <td>10</td>
+                        <td>$980</td>
+                        <td>150</td>
+                    </tr>
+                    <tr>
+                        <td>Amanda Davis</td>
+                        <td>8</td>
+                        <td>$720</td>
+                        <td>75</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-card">
+            <h3>Technician Performance</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Technician</th>
+                        <th>Appointments</th>
+                        <th>Revenue</th>
+                        <th>Rating</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Sarah Johnson</td>
+                        <td>145</td>
+                        <td>$18,250</td>
+                        <td>⭐ 4.9</td>
+                    </tr>
+                    <tr>
+                        <td>Maria Garcia</td>
+                        <td>132</td>
+                        <td>$16,800</td>
+                        <td>⭐ 4.8</td>
+                    </tr>
+                    <tr>
+                        <td>Lisa Chen</td>
+                        <td>128</td>
+                        <td>$15,600</td>
+                        <td>⭐ 4.7</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .reports-page {
+        padding: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .page-header h1 {
+        font-size: 2rem;
+        color: #2d3748;
+    }
+
+    .date-range {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .date-input {
+        padding: 0.5rem;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 0.875rem;
+    }
+
+    .stats-overview {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        display: flex;
+        gap: 1rem;
+    }
+
+    .stat-icon {
+        font-size: 2.5rem;
+    }
+
+    .stat-content h3 {
+        font-size: 0.875rem;
+        color: #6b7280;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+        font-size: 1.75rem;
+        font-weight: bold;
+        color: #2d3748;
+        margin-bottom: 0.25rem;
+    }
+
+    .stat-change {
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .stat-change.positive {
+        color: #10b981;
+    }
+
+    .stat-change.negative {
+        color: #ef4444;
+    }
+
+    .charts-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .chart-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .chart-card h3 {
+        font-size: 1.125rem;
+        color: #2d3748;
+        margin-bottom: 1.5rem;
+    }
+
+    .bar-chart {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-around;
+        height: 200px;
+        gap: 1rem;
+    }
+
+    .bar {
+        flex: 1;
+        background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        border-radius: 4px 4px 0 0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 0.5rem;
+        color: white;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .services-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .service-item {
+        display: grid;
+        grid-template-columns: 150px 1fr 50px;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .service-name {
+        font-size: 0.875rem;
+        color: #2d3748;
+        font-weight: 600;
+    }
+
+    .progress-bar {
+        height: 8px;
+        background: #e5e7eb;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    .progress {
+        height: 100%;
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        border-radius: 4px;
+    }
+
+    .service-count {
+        font-size: 0.875rem;
+        color: #6b7280;
+        text-align: right;
+    }
+
+    .tables-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .table-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .table-card h3 {
+        font-size: 1.125rem;
+        color: #2d3748;
+        margin-bottom: 1rem;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead {
+        background: #f9fafb;
+    }
+
+    th {
+        padding: 0.75rem;
+        text-align: left;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #6b7280;
+        text-transform: uppercase;
+    }
+
+    td {
+        padding: 0.75rem;
+        font-size: 0.875rem;
+        color: #2d3748;
+        border-top: 1px solid #e5e7eb;
+    }
+</style>
+
+@code {
+    
+}
