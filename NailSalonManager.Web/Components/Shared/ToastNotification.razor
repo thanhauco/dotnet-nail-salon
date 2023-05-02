@@ -1,0 +1,153 @@
+@inject Microsoft.AspNetCore.SignalR.Client.HubConnection HubConnection
+
+<div class="toast-container">
+    @foreach (var notification in notifications)
+    {
+        <div class="toast @notification.Type">
+            <div class="toast-icon">
+                @if (notification.Type == "success") { <span>✅</span> }
+                @if (notification.Type == "error") { <span>❌</span> }
+                @if (notification.Type == "info") { <span>ℹ️</span> }
+                @if (notification.Type == "warning") { <span>⚠️</span> }
+            </div>
+            <div class="toast-content">
+                <p>@notification.Message</p>
+                <span class="toast-time">@notification.Timestamp.ToString("HH:mm")</span>
+            </div>
+            <button class="toast-close" @onclick="() => RemoveNotification(notification)">×</button>
+        </div>
+    }
+</div>
+
+<style>
+    .toast-container {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        max-width: 400px;
+    }
+
+    .toast {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        animation: slideIn 0.3s ease-out;
+    }
+
+    @@keyframes slideIn {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    .toast.success {
+        border-left: 4px solid #10b981;
+    }
+
+    .toast.error {
+        border-left: 4px solid #ef4444;
+    }
+
+    .toast.info {
+        border-left: 4px solid #3b82f6;
+    }
+
+    .toast.warning {
+        border-left: 4px solid #f59e0b;
+    }
+
+    .toast-icon {
+        font-size: 1.5rem;
+    }
+
+    .toast-content {
+        flex: 1;
+    }
+
+    .toast-content p {
+        margin: 0;
+        font-size: 0.875rem;
+        color: #2d3748;
+        font-weight: 500;
+    }
+
+    .toast-time {
+        font-size: 0.75rem;
+        color: #6b7280;
+    }
+
+    .toast-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: #9ca3af;
+        cursor: pointer;
+        padding: 0;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .toast-close:hover {
+        color: #4b5563;
+    }
+</style>
+
+@code {
+    private List<NotificationModel> notifications = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        // SignalR connection will be initialized in parent component
+        await base.OnInitializedAsync();
+    }
+
+    public void ShowNotification(string message, string type = "info")
+    {
+        var notification = new NotificationModel
+        {
+            Id = Guid.NewGuid(),
+            Message = message,
+            Type = type,
+            Timestamp = DateTime.Now
+        };
+
+        notifications.Add(notification);
+        StateHasChanged();
+
+        // Auto-remove after 5 seconds
+        Task.Delay(5000).ContinueWith(_ =>
+        {
+            RemoveNotification(notification);
+        });
+    }
+
+    private void RemoveNotification(NotificationModel notification)
+    {
+        notifications.Remove(notification);
+        StateHasChanged();
+    }
+
+    private class NotificationModel
+    {
+        public Guid Id { get; set; }
+        public string Message { get; set; } = string.Empty;
+        public string Type { get; set; } = "info";
+        public DateTime Timestamp { get; set; }
+    }
+}
