@@ -1,0 +1,334 @@
+@page "/inventory-alerts"
+@using NailSalonManager.Web.Components.Layout
+
+<PageTitle>Inventory Alerts - Nail Salon Manager</PageTitle>
+
+<div class="inventory-alerts-page">
+    <div class="page-header">
+        <h1>Inventory Alerts</h1>
+        <button class="btn-primary" @onclick="RefreshAlerts">
+            <span class="icon">🔄</span>
+            Refresh
+        </button>
+    </div>
+
+    <div class="alert-summary">
+        <div class="summary-card critical">
+            <div class="summary-icon">🚨</div>
+            <div class="summary-content">
+                <h3>Critical Stock</h3>
+                <p class="summary-value">3</p>
+                <span class="summary-label">Items below 5 units</span>
+            </div>
+        </div>
+
+        <div class="summary-card warning">
+            <div class="summary-icon">⚠️</div>
+            <div class="summary-content">
+                <h3>Low Stock</h3>
+                <p class="summary-value">7</p>
+                <span class="summary-label">Items below 10 units</span>
+            </div>
+        </div>
+
+        <div class="summary-card danger">
+            <div class="summary-icon">❌</div>
+            <div class="summary-content">
+                <h3>Out of Stock</h3>
+                <p class="summary-value">2</p>
+                <span class="summary-label">Items unavailable</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="alerts-section">
+        <h2>Critical & Low Stock Items</h2>
+        <div class="alerts-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Current Stock</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="alert-critical">
+                        <td>
+                            <div class="product-info">
+                                <span class="product-name">OPI Red Nail Polish</span>
+                            </div>
+                        </td>
+                        <td>Nail Polish</td>
+                        <td>
+                            <div class="stock-indicator">
+                                <div class="stock-bar critical" style="width: 40%"></div>
+                                <span>4 units</span>
+                            </div>
+                        </td>
+                        <td><span class="badge critical">Critical</span></td>
+                        <td>
+                            <button class="btn-action">Reorder</button>
+                        </td>
+                    </tr>
+                    <tr class="alert-critical">
+                        <td>
+                            <div class="product-info">
+                                <span class="product-name">Gel Polish Starter Kit</span>
+                            </div>
+                        </td>
+                        <td>Nail Care</td>
+                        <td>
+                            <div class="stock-indicator">
+                                <div class="stock-bar critical" style="width: 30%"></div>
+                                <span>3 units</span>
+                            </div>
+                        </td>
+                        <td><span class="badge critical">Critical</span></td>
+                        <td>
+                            <button class="btn-action">Reorder</button>
+                        </td>
+                    </tr>
+                    <tr class="alert-warning">
+                        <td>
+                            <div class="product-info">
+                                <span class="product-name">Cuticle Oil</span>
+                            </div>
+                        </td>
+                        <td>Nail Care</td>
+                        <td>
+                            <div class="stock-indicator">
+                                <div class="stock-bar warning" style="width: 70%"></div>
+                                <span>7 units</span>
+                            </div>
+                        </td>
+                        <td><span class="badge warning">Low</span></td>
+                        <td>
+                            <button class="btn-action">Reorder</button>
+                        </td>
+                    </tr>
+                    <tr class="alert-danger">
+                        <td>
+                            <div class="product-info">
+                                <span class="product-name">Nail File Set</span>
+                            </div>
+                        </td>
+                        <td>Tools</td>
+                        <td>
+                            <div class="stock-indicator">
+                                <div class="stock-bar danger" style="width: 0%"></div>
+                                <span>0 units</span>
+                            </div>
+                        </td>
+                        <td><span class="badge danger">Out of Stock</span></td>
+                        <td>
+                            <button class="btn-action primary">Reorder Now</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .inventory-alerts-page {
+        padding: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .page-header h1 {
+        font-size: 2rem;
+        color: #2d3748;
+    }
+
+    .btn-primary {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #4f46e5;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .btn-primary:hover {
+        background: #4338ca;
+        transform: translateY(-2px);
+    }
+
+    .alert-summary {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .summary-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        display: flex;
+        gap: 1rem;
+        border-left: 4px solid;
+    }
+
+    .summary-card.critical {
+        border-color: #ef4444;
+    }
+
+    .summary-card.warning {
+        border-color: #f59e0b;
+    }
+
+    .summary-card.danger {
+        border-color: #dc2626;
+    }
+
+    .summary-icon {
+        font-size: 2.5rem;
+    }
+
+    .summary-value {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #2d3748;
+        margin: 0.25rem 0;
+    }
+
+    .summary-label {
+        font-size: 0.75rem;
+        color: #6b7280;
+    }
+
+    .alerts-section {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .alerts-section h2 {
+        font-size: 1.25rem;
+        color: #2d3748;
+        margin-bottom: 1.5rem;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead {
+        background: #f9fafb;
+    }
+
+    th {
+        padding: 0.75rem;
+        text-align: left;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #6b7280;
+        text-transform: uppercase;
+    }
+
+    td {
+        padding: 1rem 0.75rem;
+        font-size: 0.875rem;
+        color: #2d3748;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .stock-indicator {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .stock-bar {
+        height: 6px;
+        border-radius: 3px;
+        min-width: 100px;
+    }
+
+    .stock-bar.critical {
+        background: #ef4444;
+    }
+
+    .stock-bar.warning {
+        background: #f59e0b;
+    }
+
+    .stock-bar.danger {
+        background: #dc2626;
+    }
+
+    .badge {
+        padding: 0.25rem 0.75rem;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .badge.critical {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .badge.warning {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .badge.danger {
+        background: #fecaca;
+        color: #7f1d1d;
+    }
+
+    .btn-action {
+        padding: 0.375rem 0.75rem;
+        border: 1px solid #d1d5db;
+        background: white;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .btn-action:hover {
+        background: #f3f4f6;
+    }
+
+    .btn-action.primary {
+        background: #4f46e5;
+        color: white;
+        border-color: #4f46e5;
+    }
+
+    .btn-action.primary:hover {
+        background: #4338ca;
+    }
+</style>
+
+@code {
+    private void RefreshAlerts()
+    {
+        // Refresh logic
+    }
+}
