@@ -1,0 +1,372 @@
+@page "/calendar"
+@using NailSalonManager.Web.Components.Layout
+
+<PageTitle>Calendar - Nail Salon Manager</PageTitle>
+
+<div class="calendar-page">
+    <div class="page-header">
+        <h1>Appointment Calendar</h1>
+        <div class="calendar-controls">
+            <button class="btn-nav">‹ Prev</button>
+            <h2>May 2023</h2>
+            <button class="btn-nav">Next ›</button>
+        </div>
+    </div>
+
+    <div class="calendar-container">
+        <div class="calendar-grid">
+            <div class="day-header">Sun</div>
+            <div class="day-header">Mon</div>
+            <div class="day-header">Tue</div>
+            <div class="day-header">Wed</div>
+            <div class="day-header">Thu</div>
+            <div class="day-header">Fri</div>
+            <div class="day-header">Sat</div>
+
+            <!-- Week 1 -->
+            <div class="day-cell inactive">30</div>
+            <div class="day-cell">
+                <div class="day-number">1</div>
+                <div class="appointment-dot"></div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">2</div>
+                <div class="appointment-dot"></div>
+                <div class="appointment-dot"></div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">3</div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">4</div>
+                <div class="appointment-dot"></div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">5</div>
+                <div class="appointment-dot"></div>
+                <div class="appointment-dot"></div>
+                <div class="appointment-dot"></div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">6</div>
+            </div>
+
+            <!-- Week 2 -->
+            <div class="day-cell">
+                <div class="day-number">7</div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">8</div>
+                <div class="appointment-dot"></div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">9</div>
+                <div class="appointment-dot"></div>
+                <div class="appointment-dot"></div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">10</div>
+                <div class="appointment-dot"></div>
+            </div>
+            <div class="day-cell today">
+                <div class="day-number">11</div>
+                <div class="appointment-dot"></div>
+                <div class="appointment-dot"></div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">12</div>
+                <div class="appointment-dot"></div>
+                <div class="appointment-dot"></div>
+                <div class="appointment-dot"></div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">13</div>
+            </div>
+
+            <!-- Week 3 -->
+            <div class="day-cell">
+                <div class="day-number">14</div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">15</div>
+                <div class="appointment-dot"></div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">16</div>
+                <div class="appointment-dot"></div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">17</div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">18</div>
+                <div class="appointment-dot"></div>
+                <div class="appointment-dot"></div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">19</div>
+                <div class="appointment-dot"></div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">20</div>
+            </div>
+
+            <!-- Week 4 -->
+            <div class="day-cell">
+                <div class="day-number">21</div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">22</div>
+                <div class="appointment-dot"></div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">23</div>
+                <div class="appointment-dot"></div>
+                <div class="appointment-dot"></div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">24</div>
+                <div class="appointment-dot"></div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">25</div>
+                <div class="appointment-dot"></div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">26</div>
+                <div class="appointment-dot"></div>
+                <div class="appointment-dot"></div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">27</div>
+            </div>
+
+            <!-- Week 5 -->
+            <div class="day-cell">
+                <div class="day-number">28</div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">29</div>
+                <div class="appointment-dot"></div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">30</div>
+                <div class="appointment-dot"></div>
+            </div>
+            <div class="day-cell">
+                <div class="day-number">31</div>
+            </div>
+            <div class="day-cell inactive">1</div>
+            <div class="day-cell inactive">2</div>
+            <div class="day-cell inactive">3</div>
+        </div>
+
+        <div class="appointments-sidebar">
+            <h3>Today's Appointments</h3>
+            <div class="appointment-list">
+                <div class="appointment-item">
+                    <div class="appointment-time">10:00 AM</div>
+                    <div class="appointment-details">
+                        <p class="customer-name">Emily Smith</p>
+                        <p class="service-name">Gel Manicure</p>
+                        <p class="technician-name">Sarah Johnson</p>
+                    </div>
+                </div>
+                <div class="appointment-item">
+                    <div class="appointment-time">2:00 PM</div>
+                    <div class="appointment-details">
+                        <p class="customer-name">Jessica Brown</p>
+                        <p class="service-name">Spa Pedicure</p>
+                        <p class="technician-name">Maria Garcia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .calendar-page {
+        padding: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .page-header h1 {
+        font-size: 2rem;
+        color: #2d3748;
+    }
+
+    .calendar-controls {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .calendar-controls h2 {
+        font-size: 1.25rem;
+        color: #2d3748;
+        min-width: 150px;
+        text-align: center;
+    }
+
+    .btn-nav {
+        padding: 0.5rem 1rem;
+        background: white;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .btn-nav:hover {
+        background: #f3f4f6;
+    }
+
+    .calendar-container {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 2rem;
+    }
+
+    .calendar-grid {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 0.5rem;
+    }
+
+    .day-header {
+        text-align: center;
+        font-weight: 600;
+        color: #6b7280;
+        font-size: 0.875rem;
+        padding: 0.75rem;
+    }
+
+    .day-cell {
+        aspect-ratio: 1;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 0.5rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+    }
+
+    .day-cell:hover {
+        background: #f9fafb;
+        border-color: #4f46e5;
+    }
+
+    .day-cell.inactive {
+        opacity: 0.3;
+        cursor: default;
+    }
+
+    .day-cell.inactive:hover {
+        background: transparent;
+        border-color: #e5e7eb;
+    }
+
+    .day-cell.today {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-color: #4f46e5;
+    }
+
+    .day-number {
+        font-weight: 600;
+        font-size: 0.875rem;
+    }
+
+    .appointment-dot {
+        width: 6px;
+        height: 6px;
+        background: #4f46e5;
+        border-radius: 50%;
+        margin: 2px;
+        display: inline-block;
+    }
+
+    .day-cell.today .appointment-dot {
+        background: white;
+    }
+
+    .appointments-sidebar {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .appointments-sidebar h3 {
+        font-size: 1.125rem;
+        color: #2d3748;
+        margin-bottom: 1rem;
+    }
+
+    .appointment-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .appointment-item {
+        display: flex;
+        gap: 1rem;
+        padding: 1rem;
+        background: #f9fafb;
+        border-radius: 8px;
+        border-left: 3px solid #4f46e5;
+    }
+
+    .appointment-time {
+        font-weight: 600;
+        color: #4f46e5;
+        font-size: 0.875rem;
+    }
+
+    .appointment-details p {
+        margin: 0.25rem 0;
+        font-size: 0.875rem;
+    }
+
+    .customer-name {
+        font-weight: 600;
+        color: #2d3748;
+    }
+
+    .service-name {
+        color: #6b7280;
+    }
+
+    .technician-name {
+        color: #9ca3af;
+        font-size: 0.75rem;
+    }
+
+    @@media (max-width: 768px) {
+        .calendar-container {
+            grid-template-columns: 1fr;
+        }
+
+        .appointments-sidebar {
+            order: -1;
+        }
+    }
+</style>
+
+@code {
+    
+}
